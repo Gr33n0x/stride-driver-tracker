@@ -1,0 +1,33 @@
+/* Stride: visual layer only. Remove its <link> in index.html to undo. */
+:root{--road:#0b1220;--panel:#141d2f;--line:#26334d;--lane:#fbbf24;--mute:#93a4c0}
+html body{background:var(--road);font-variant-numeric:tabular-nums;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+body main>header,body main>section{background:var(--panel);border-color:transparent;border-radius:20px;box-shadow:none;padding:18px}
+body main>header{background:transparent;padding:6px 4px}
+
+body main h2{font-size:15px;font-weight:700;letter-spacing:0;text-transform:none}
+body main :is(input:not([type=checkbox]):not([type=file]),select,textarea){min-height:46px;font-size:16px;border-radius:12px;background:var(--road);border-color:var(--line)}
+body main button{min-height:38px;border-radius:12px}
+body :is(button,input,select,textarea):focus-visible{outline:2px solid var(--lane);outline-offset:2px}
+body main button[type=submit]{min-height:52px;font-size:15px;font-weight:800;background:var(--lane);color:#1c1400}
+body #tabbar{background:var(--panel);border-color:var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+body #tabbar button{flex:1;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:14px;color:var(--mute);font-size:11px}
+body #tabbar button.text-cyan-400{color:var(--lane);background:#fbbf241a;font-weight:700}
+body main>header{flex-direction:column;align-items:stretch}
+body main>header select{width:100%}
+body #historyList{text-align:left}
+body #historyList>div>div:first-child{flex:1;min-width:0;padding-right:8px}
+body #historyList>div>div:last-child{flex-shrink:0}
+body #historyList span{white-space:nowrap}
+body header{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:6px 4px!important}
+body header select{width:100%!important;max-width:100%}
+body main>section .grid>button:nth-child(5),body main>section .grid>button:nth-child(3):last-child{grid-column:1/-1}
+/* night-drive background: city glow at top, warm headlight glow below; drawn in CSS so it works offline */
+html body{background:transparent}
+html{background:#070c18}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(90% 45% at 15% 0%,#1d4e8966,transparent 70%),
+ radial-gradient(70% 35% at 100% 18%,#5b3fa84d,transparent 70%),
+ radial-gradient(100% 40% at 50% 108%,#b4740b33,transparent 70%),
+ linear-gradient(#0b1630,#070c18 60%)}
+body main>section{background:#141d2feb;border:1px solid #ffffff12}
+body.hide-rm main>section:is(:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(7),:nth-child(11),:nth-child(12),:nth-child(13)){filter:blur(9px)}
